@@ -1,0 +1,17 @@
+apiVersion: apps/v1beta1   # ❌ invalid version (should be apps/v1)
+kind: Deployment
+metadata:
+  name: customer-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: customer
+  template:
+    metadata:
+      labels:
+        app: customer
+    spec:
+      containers:
+        - name: customer-service
+          image: customer-service:latest

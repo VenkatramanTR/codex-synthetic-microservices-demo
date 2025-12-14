@@ -1,0 +1,89 @@
+version: "3.9"
+
+services:
+
+  h2db:
+    build: ./microservices/database
+    container_name: h2db
+    ports:
+      - "9092:9092"
+      - "9999:9999"
+    volumes:
+      - ./microservices/database/data:/data
+    networks:
+      - micro-net
+
+  employee-service:
+    build: ./microservices/employee-service
+    container_name: employee-service
+    depends_on:
+      - h2db
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:h2:tcp://h2db:9092//opt/h2/db/test;MODE=PostgreSQL;
+    networks:
+      - micro-net
+
+  customer-service:
+    build: ./microservices/customer-service
+    container_name: customer-service
+    depends_on:
+      - h2db
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:h2:tcp://h2db:9092//opt/h2/db/test;MODE=PostgreSQL;
+    networks:
+      - micro-net
+
+  product-catalog-service:
+    build: ./microservices/product-catalog-service
+    container_name: product-catalog-service
+    depends_on:
+      - h2db
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:h2:tcp://h2db:9092//opt/h2/db/test;MODE=PostgreSQL;
+    networks:
+      - micro-net
+
+  inventory-service:
+    build: ./microservices/inventory-service
+    container_name: inventory-service
+    depends_on:
+      - h2db
+    ports:
+      - "8083:8083"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:h2:tcp://h2db:9092//opt/h2/db/test;MODE=PostgreSQL;
+    networks:
+      - micro-net
+
+  order-service:
+    build: ./microservices/order-service
+    container_name: order-service
+    depends_on:
+      - h2db
+    ports:
+      - "8085:8085"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:h2:tcp://h2db:9092//opt/h2/db/test;MODE=PostgreSQL;
+    networks:
+      - micro-net
+
+  payment-service:
+    build: ./microservices/payment-service
+    container_name: payment-service
+    depends_on:
+      - h2db
+    ports:
+      - "8084:8084"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:h2:tcp://h2db:9092//opt/h2/db/test;MODE=PostgreSQL;
+    networks:
+      - micro-net
+
+networks:
+  micro-net:
