@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: h2db
+  labels:
+    app: h2db
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: h2db
+  template:
+    metadata:
+      labels:
+        app: h2db
+    spec:
+      containers:
+        - name: h2db
+          image: h2db:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 9092
+              name: tcp
+            - containerPort: 9999
+              name: web
+          volumeMounts:
+            - name: h2-data
+              mountPath: /opt/h2/db
+      volumes:
+        - name: h2-data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: h2db
+  labels:
+    app: h2db
+spec:
+  type: ClusterIP
+  selector:
+    app: h2db
+  ports:
+    - name: tcp
+      port: 9092
+      targetPort: 9092
+    - name: web
+      port: 9999
+      targetPort: 9999

@@ -84,6 +84,26 @@ Training_CodeBase/
 docker compose build
 docker compose up
 
+## Kubernetes Deployment
+
+Apply the provided manifests to run everything inside a cluster:
+
+```bash
+kubectl apply -f k8s/
+```
+
+The folder includes deployments and services for the H2 database plus each microservice, using the same ports and datasource URL as the Docker Compose configuration.
+
+## Helm Chart
+
+To manage the full stack with Helm, install the bundled chart:
+
+```bash
+helm install synthetic-microservices ./helm --create-namespace --namespace synthetic-demo
+```
+
+Override `helm/values.yaml` to point to your published container images or to adjust replica counts, service types, or datasource settings before installing or upgrading the release.
+
 ## Example Test Endpoint
 
 Once all services are running, test the Product Catalog service:
