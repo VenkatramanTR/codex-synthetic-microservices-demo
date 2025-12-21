@@ -1,0 +1,6 @@
+apiVersion: v2
+name: synthetic-microservices
+description: Helm chart for the synthetic microservices demo and its backing H2 database
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

@@ -1,0 +1,40 @@
+global:
+  imagePullPolicy: IfNotPresent
+  datasource:
+    url: jdbc:h2:tcp://h2db:9092//opt/h2/db/test;MODE=PostgreSQL;
+    username: sa
+    password: ""
+
+database:
+  name: h2db
+  image: h2db:latest
+  replicaCount: 1
+  port: 9092
+  webPort: 9999
+  serviceType: ClusterIP
+
+services:
+  - name: employee-service
+    image: employee-service:latest
+    replicaCount: 1
+    port: 8080
+  - name: customer-service
+    image: customer-service:latest
+    replicaCount: 1
+    port: 8081
+  - name: product-catalog-service
+    image: product-catalog-service:latest
+    replicaCount: 1
+    port: 8082
+  - name: inventory-service
+    image: inventory-service:latest
+    replicaCount: 1
+    port: 8083
+  - name: payment-service
+    image: payment-service:latest
+    replicaCount: 1
+    port: 8084
+  - name: order-service
+    image: order-service:latest
+    replicaCount: 1
+    port: 8085
